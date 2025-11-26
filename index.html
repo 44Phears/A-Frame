@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playing With A-Frame</title>
+
+    <script src="//aframe.io/releases/1.1.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.6.0/dist/aframe-extras.min.js"></script>
+  </head>
+  <body>
+    <a-scene>
+      <a-assets>
+        <a-asset-item
+          id="ground"
+          src="3dAssets/models/terrain/Terrain_Embedded.gltf"
+        ></a-asset-item>
+        <a-asset-item
+          id="groundMesh"
+          src="3dAssets/models/terrain/groundMesh.gltf"
+        ></a-asset-item>
+      </a-assets>
+
+      <a-entity
+        gltf-model="#ground"
+        scale=".7 .7 .7"
+        position="2 4 -19"
+      ></a-entity>
+
+      <a-entity
+        nav-mesh
+        gltf-model="#groundMesh"
+        scale=".7 .7 .7"
+        position="2 4 -19"
+      ></a-entity>
+
+      <a-box
+        color="red"
+        position="-1 3 -3"
+        rotation="0 45 0"
+        color="#4CC3D9"
+      ></a-box>
+
+      <a-sphere color="lightblue" position="6 6 -3" radius="4"></a-sphere>
+
+      <a-entity id="rig" movement-controls="constrainToNavMesh:true">
+        <a-entity camera position="0 .75 0" look-controls>
+          <a-cursor></a-cursor>
+        </a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
